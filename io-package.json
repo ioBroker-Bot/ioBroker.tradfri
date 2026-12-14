@@ -114,19 +114,20 @@
       "zh-cn": "与IKEA Trådfri网关，以控制设备"
     },
     "authors": [
-      "AlCalzone <d.griesel@gmx.net>"
+      "AlCalzone <d.griesel@gmx.net>",
+      "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
     ],
     "license": "MIT",
     "platform": "Javascript/Node.js",
     "mode": "daemon",
     "icon": "tradfri.png",
     "enabled": false,
-    "extIcon": "https://raw.githubusercontent.com/AlCalzone/ioBroker.tradfri/master/admin/tradfri.png",
+    "extIcon": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tradfri/master/admin/tradfri.png",
     "keywords": [
       "ikea",
       "tradfri"
     ],
-    "readme": "https://github.com/AlCalzone/ioBroker.tradfri/blob/master/README.md",
+    "readme": "https://github.com/iobroker-community-adapters/ioBroker.tradfri/blob/master/README.md",
     "loglevel": "info",
     "type": "lighting",
     "connectionType": "local",
@@ -135,12 +136,17 @@
     "compact": true,
     "dependencies": [
       {
-        "js-controller": ">=6.0.11"
+        "js-controller": ">=7.2.5"
       }
     ],
     "adminUI": {
       "config": "materialize"
-    }
+    },
+    "globalDependencies": [
+      {
+        "admin": ">=8.3.5"
+      }
+    ]
   },
   "native": {
     "discoverGateway": true,
