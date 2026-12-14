@@ -65,21 +65,21 @@ The result object `ret` looks as follows:
 }
 ```
 
-## Changelog
+## Credits
+This adapter would not have been possible without the great work of @AlCalzone (https://github.com/alcalzone), who created the previous releases of this adapter.
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires js-controller >= 7.2.5 now
-- (copilot) Adapter requires admin >= 8.3.5 now
-- (copilot) Adapter requires Node.js >= 22.19.0 now
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-[Older changes](CHANGELOG_OLD.md)
+## Changelog
 <!--
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
 
 ### **WORK IN PROGRESS**
-- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires Node.js >= 22.19.0 now
+- (iobroker-bot) Adapter requires node.js >= 22 now.
+- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
 
 ### 3.1.3 (2022-04-24)
 * Fix: support for Node.js 18
@@ -97,9 +97,10 @@ The result object `ret` looks as follows:
 * Improve support for older browsers
 * Update dependencies
 
+[Older changes](CHANGELOG_OLD.md)
+
 ## License
 The MIT License (MIT)
-
 
 Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2022 AlCalzone <d.griesel@gmx.net>
