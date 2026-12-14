@@ -68,6 +68,9 @@ The result object `ret` looks as follows:
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires Node.js >= 22.19.0 now
 - (iobroker-bot) Adapter requires node.js >= 22 now.
 [Older changes](CHANGELOG_OLD.md)
 <!--
@@ -93,6 +96,8 @@ The result object `ret` looks as follows:
 ## License
 The MIT License (MIT)
 
+
+Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2022 AlCalzone <d.griesel@gmx.net>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
