@@ -89,15 +89,16 @@
       }
     },
     "titleLang": {
-      "de": "IKEA Trådfri",
       "en": "IKEA Trådfri",
-      "es": "IKEA Trådfri",
+      "de": "IKEA Trådfri",
+      "ru": "IKEA Trådfri",
+      "pt": "IKEA Trådfri",
+      "nl": "IKEA Trådfri",
       "fr": "IKEA Trådfri",
       "it": "IKEA Trådfri",
-      "nl": "IKEA Trådfri",
+      "es": "IKEA Trådfri",
       "pl": "IKEA Trådfri",
-      "pt": "IKEA Trådfri",
-      "ru": "IKEA Trådfri",
+      "uk": "IKEA Trådfri",
       "zh-cn": "宜家Trådfri"
     },
     "desc": {
@@ -110,13 +111,17 @@
       "it": "Comunica con IKEA Trådfri Gateway per dispositivi di controllo",
       "es": "Se comunica con IKEA Trådfri Puerta de entrada a los dispositivos de control de",
       "pl": "Komunikuje się z IKEA brama Trådfri do zarządzania urządzeniami",
+      "uk": "Зв’язується зі шлюзом IKEA Trådfri для керування пристроями",
       "zh-cn": "与IKEA Trådfri网关，以控制设备"
     },
     "authors": [
       "AlCalzone <d.griesel@gmx.net>",
       "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
     ],
-    "license": "MIT",
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
     "icon": "tradfri.png",
@@ -131,15 +136,20 @@
     "type": "lighting",
     "connectionType": "local",
     "dataSource": "push",
+    "tier": 2,
     "messagebox": true,
+    "supportedMessages": {
+      "deviceManager": true
+    },
     "compact": true,
+    "nogit": true,
     "dependencies": [
       {
         "js-controller": ">=7.2.5"
       }
     ],
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "globalDependencies": [
       {

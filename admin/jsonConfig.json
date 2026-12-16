@@ -1,0 +1,111 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "_settings": {
+            "type": "panel",
+            "label": "Settings",
+            "items": {
+                "_headerGateway": {
+                    "type": "header",
+                    "text": "Gateway",
+                    "size": 4,
+                    "xs": 12
+                },
+                "host": {
+                    "type": "text",
+                    "label": "Gateway IP/hostname",
+                    "help": "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway",
+                    "default": "",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "discoverGateway": {
+                    "type": "checkbox",
+                    "label": "Discover automatically",
+                    "help": "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address",
+                    "default": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "securityCode": {
+                    "type": "text",
+                    "label": "Security code",
+                    "help": "The security code can be found on the bottom of the gateway",
+                    "default": "",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_headerValues": {
+                    "type": "header",
+                    "text": "Values",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "preserveTransitionTime": {
+                    "type": "checkbox",
+                    "label": "Preserve transition time",
+                    "help": "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.",
+                    "default": false,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "roundToDigits": {
+                    "type": "number",
+                    "label": "Decimal places",
+                    "help": "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.",
+                    "min": 0,
+                    "max": 2,
+                    "default": 2,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                }
+            }
+        },
+        "_virtualGroups": {
+            "type": "panel",
+            "label": "Virtual groups",
+            "items": {
+                "_dm": {
+                    "type": "deviceManager",
+                    "xs": 12,
+                    "sm": 12,
+                    "style": {
+                        "width": "100%",
+                        "height": "100%",
+                        "overflow": "hidden"
+                    }
+                }
+            },
+            "style": {
+                "width": "100%",
+                "height": "100%",
+                "overflow": "hidden"
+            },
+            "innerStyle": {
+                "width": "100%",
+                "height": "100%",
+                "overflow": "hidden"
+            }
+        }
+    }
+}

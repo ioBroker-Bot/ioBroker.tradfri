@@ -1,0 +1,16 @@
+{
+    "Settings": "Instellingen",
+    "Virtual groups": "Virtuele groepen",
+    "Gateway": "Gateway",
+    "Values": "Waarden",
+    "Gateway IP/hostname": "Gateway-IP/hostnaam",
+    "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway": "De hostnaam is \"gw-\" gevolgd door het MAC-adres of serienummer van de gateway, zonder speciale tekens, bijvoorbeeld gw-a0b1c2d3e4f5. Deze staat op de onderkant van de gateway",
+    "Discover automatically": "Automatisch detecteren",
+    "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address": "De adapter probeert de gateway automatisch in uw netwerk te vinden in plaats van de vaste hostnaam of het IP-adres te gebruiken",
+    "Security code": "Beveiligingscode",
+    "The security code can be found on the bottom of the gateway": "De beveiligingscode staat op de onderkant van de gateway",
+    "Preserve transition time": "Overgangstijd behouden",
+    "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.": "Standaard overschrijft de gateway de overgangsduur met de standaardwaarde van 0,5 s. Deze optie voorkomt dat.",
+    "Decimal places": "Decimalen",
+    "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.": "Het Trådfri-protocol heeft vreemde stapgroottes voor getallen, waardoor vaak andere waarden worden ingesteld dan gewenst. Afronden kan de verdere verwerking door scripts verbeteren."
+}

@@ -1,0 +1,16 @@
+{
+    "Settings": "Настройки",
+    "Virtual groups": "Виртуальные группы",
+    "Gateway": "Шлюз",
+    "Values": "Значения",
+    "Gateway IP/hostname": "IP/имя хоста шлюза",
+    "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway": "Имя хоста — «gw-», за которым следует MAC-адрес или серийный номер шлюза без специальных символов, например gw-a0b1c2d3e4f5. Его можно найти на нижней стороне шлюза",
+    "Discover automatically": "Обнаружить автоматически",
+    "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address": "Вместо фиксированного имени хоста или IP-адреса адаптер пытается автоматически найти шлюз в вашей сети",
+    "Security code": "Код безопасности",
+    "The security code can be found on the bottom of the gateway": "Код безопасности находится на нижней стороне шлюза",
+    "Preserve transition time": "Сохранять время перехода",
+    "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.": "По умолчанию шлюз заменяет время перехода значением по умолчанию 0,5 с. Эта опция предотвращает это.",
+    "Decimal places": "Знаков после запятой",
+    "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.": "В протоколе Trådfri у чисел необычный шаг, поэтому часто устанавливаются не те значения, что нужно. Округление упрощает дальнейшую обработку в скриптах."
+}
