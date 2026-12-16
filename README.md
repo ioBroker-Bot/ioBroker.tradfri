@@ -91,7 +91,6 @@ This adapter would not have been possible without the great work of @AlCalzone (
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now
-- (iobroker-bot) Adapter requires node.js >= 22 now.
 - (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
 
 ### 3.1.3 (2022-04-24)
