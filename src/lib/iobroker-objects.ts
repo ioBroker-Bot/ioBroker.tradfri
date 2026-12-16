@@ -391,14 +391,21 @@ export function calcObjName(accessory: Accessory): string {
         case AccessoryTypes.airPurifier:
             prefix = 'AP';
             break;
-        default:
+        default: {
+            let details: string;
+            try {
+                details = JSON.stringify(accessory.serialize());
+            } catch {
+                details = '(cannot be serialized)';
+            }
             _.log(
                 // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-                `Unknown accessory type ${accessory.type}. Please send this info to the developer with a short description of the device!`,
+                `Unknown accessory type ${accessory.type}. Please send this info to the developer with a short description of the device! ${details}`,
                 'warn',
             );
             prefix = 'XYZ';
             break;
+        }
     }
     return `${prefix}-${accessory.instanceId}`;
 }
