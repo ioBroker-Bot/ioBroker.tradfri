@@ -154,8 +154,8 @@ export class TradfriAdapter extends utils.Adapter {
                         case TradfriErrorCodes.ConnectionTimedOut: {
                             _.log(`The gateway ${hostname} is unreachable or did not respond in time!`, 'error');
                             _.log(`Please check your network and adapter settings and restart the adapter!`, 'error');
+                            return;
                         }
-                        // falls through
                         case TradfriErrorCodes.AuthenticationFailed: {
                             _.log(`The stored credentials are no longer valid!`, 'warn');
                             _.log(
@@ -199,8 +199,8 @@ export class TradfriAdapter extends utils.Adapter {
                         case TradfriErrorCodes.ConnectionTimedOut: {
                             _.log(`The gateway ${hostname} is unreachable or did not respond in time!`, 'error');
                             _.log(`Please check your network and adapter settings and restart the adapter!`, 'error');
+                            return;
                         }
-                        // falls through
                         case TradfriErrorCodes.AuthenticationFailed: {
                             _.log(
                                 `The security code is incorrect or something else went wrong with the authentication.`,

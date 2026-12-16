@@ -76,6 +76,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 -->
 
 ### **WORK IN PROGRESS**
+- (bluefox) Fixed: a connection timeout no longer deletes the stored credentials
 - (bluefox) Fixed: the transition duration of a single lightbulb was ignored (#538)
 - (bluefox) The settings page is now JsonConfig. The virtual groups are managed in the device manager (tab "Virtual groups")
 - (bluefox) The adapter was refactored: ESLint 9 with `@iobroker/eslint-config`, TypeScript 6, no gulp, tests with `node:assert`
