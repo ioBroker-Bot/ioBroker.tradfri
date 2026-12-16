@@ -74,7 +74,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
-### **WORK IN PROGRESS**
+### 4.1.1 (2026-12-16)
 - (bluefox) Fixed the issues reported by the repository checker
 
 ### 4.1.0 (2026-12-16)
@@ -101,9 +101,6 @@ This adapter would not have been possible without the great work of @AlCalzone (
 
 ### 3.1.2 (2021-12-31)
 * Fixed a typo preventing the adapter from controlling air purifiers
-
-### 3.1.1 (2021-12-21)
-* Fix: actually create states for STARKVIND Air Purifier
 
 [Older changes](CHANGELOG_OLD.md)
 

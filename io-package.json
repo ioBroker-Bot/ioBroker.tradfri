@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "tradfri",
-    "version": "4.1.0",
+    "version": "4.1.1",
     "news": {
+      "4.1.1": {
+        "en": "Fixed the issues reported by the repository checker",
+        "de": "Die vom Repository-Checker gemeldeten Probleme behoben",
+        "ru": "Исправлены проблемы, о которых сообщала программа проверки репозитория",
+        "pt": "Corrigidos os problemas relatados pelo repositório",
+        "nl": "De problemen opgelost die door de repository-checker zijn gemeld",
+        "fr": "Les problèmes signalés par le Repository Checker ont été résolus",
+        "it": "Risolti i problemi segnalati dal Repository Checker",
+        "es": "Se corrigieron los problemas reportados por el revisor",
+        "pl": "Naprawiono problemy zgłaszane przez moduł sprawdzający repozytorium",
+        "uk": "Виправлені проблеми, про які повідомляє перевірка сховища",
+        "zh-cn": "修复了存储库检查器报告的问题"
+      },
       "4.1.0": {
         "en": "Changes of a lightbulb or a virtual group that arrive within 50 ms are sent to the gateway together, e.g. a lightbulb that is turned on with a new color comes on in that color (#37)\nIf a lightbulb does not apply on/off or the brightness (e.g. a single lightbulb of a virtual group), the change is sent again up to 2 times. A change made by somebody else in the meantime is not undone (#41)",
         "de": "Änderungen einer Glühbirne oder einer virtuellen Gruppe innerhalb von 50 ms werden zusammen an das Gateway gesendet, z. B. geht eine neue Glühbirne in dieser Farbe an (#37)\nLeuchtet eine Glühbirne nicht an/aus oder leuchtet nicht (z. B. eine virtuelle Gruppe), wird der Wechsel bis zu 2 mal wiederholt. Eine zwischenzeitliche Änderung wurde nicht rückgängig gemacht (#41)",
@@ -80,19 +93,6 @@
         "pl": "Dodaj obsługę oczyszczacza powietrza STARKVIND",
         "uk": "Додано підтримку очищувача повітря STARKVIND",
         "zh-cn": "添加对 STARKVIND 空气净化器的支持"
-      },
-      "3.0.2": {
-        "en": "Improve support for older browsers\nUpdate dependencies",
-        "de": "Unterstützung für ältere Browser verbessert\nAbhängigkeiten aktualisiert",
-        "ru": "Улучшить поддержку старых браузеров\nОбновить зависимости",
-        "pt": "Melhore o suporte para navegadores mais antigos\nAtualizar dependências",
-        "nl": "Ondersteuning voor oudere browsers verbeteren\nAfhankelijkheden bijwerken",
-        "fr": "Améliorer la prise en charge des anciens navigateurs\nMettre à jour les dépendances",
-        "it": "Migliora il supporto per i browser meno recenti\nAggiorna dipendenze",
-        "es": "Mejorar la compatibilidad con navegadores más antiguos\nActualizar dependencias",
-        "pl": "Popraw obsługę starszych przeglądarek\nAktualizuj zależności",
-        "uk": "Покращено підтримку старих браузерів\nОновлено залежності",
-        "zh-cn": "改进对旧浏览器的支持\n更新依赖"
       }
     },
     "titleLang": {
