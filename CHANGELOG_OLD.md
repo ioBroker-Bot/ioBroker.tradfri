@@ -1,4 +1,7 @@
 # Older changes
+## 3.1.0 (2021-12-19)
+* Add support for STARKVIND Air Purifier
+
 ## 3.0.2 (2021-12-03)
 * Improve support for older browsers
 * Update dependencies

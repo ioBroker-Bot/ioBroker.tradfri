@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "tradfri",
-    "version": "4.0.0",
+    "version": "4.1.0",
     "news": {
+      "4.1.0": {
+        "en": "Changes of a lightbulb or a virtual group that arrive within 50 ms are sent to the gateway together, e.g. a lightbulb that is turned on with a new color comes on in that color (#37)\nIf a lightbulb does not apply on/off or the brightness (e.g. a single lightbulb of a virtual group), the change is sent again up to 2 times. A change made by somebody else in the meantime is not undone (#41)",
+        "de": "Änderungen einer Glühbirne oder einer virtuellen Gruppe innerhalb von 50 ms werden zusammen an das Gateway gesendet, z. B. geht eine neue Glühbirne in dieser Farbe an (#37)\nLeuchtet eine Glühbirne nicht an/aus oder leuchtet nicht (z. B. eine virtuelle Gruppe), wird der Wechsel bis zu 2 mal wiederholt. Eine zwischenzeitliche Änderung wurde nicht rückgängig gemacht (#41)",
+        "ru": "Изменения лампочки или виртуальной группы, поступившие в течение 50 мс, отправляются на шлюз вместе, например, лампочка, включенная новым цветом, загорается этим цветом (#37)\nЕсли лампочка не включается/не выключает яркость (например, одна лампочка виртуальной группы), изменение будет отправлено снова до 2 раз. Изменения, внесенные кем-то другим за это время, не отменяются (#41)",
+        "pt": "Mudanças de uma lâmpada ou grupo virtual que chegam em 50 ms são enviadas ao gateway juntas, por exemplo, uma lâmpada ligada com uma nova cor acende nessa cor (#37)\nSe a lâmpada não ligar/desligar o brilho (por exemplo, uma única lâmpada de um grupo virtual), a alteração é enviada até 2 vezes. Entretanto, uma mudança feita por alguém não é anulada (#41)",
+        "nl": "Veranderingen van een lamp of een virtuele groep die binnen 50 ms arriveren, worden samen naar de gateway gestuurd, bijvoorbeeld een lamp die aanstaat met een nieuwe kleur gaat branden in die kleur (#37)\nAls een lamp niet in- en uitgeschakeld is of niet de helderheid (bijvoorbeeld een enkele lamp van een virtuele groep), wordt de wijziging maximaal twee keer opnieuw verzonden. Een wijziging die in de tussentijd door iemand anders is aangebracht, wordt niet ongedaan gemaakt (#41)",
+        "fr": "Les ampoules ou les modifications d'un groupe virtuel en 50 ms sont envoyées ensemble à la passerelle. Par exemple, une ampoule d'une nouvelle couleur s'allume dans cette couleur (#37)\nSi une ampoule ne s'allume pas ou ne brille pas (par exemple, l'ampoule d'un groupe virtuel), la modification est renvoyée jusqu'à 2 fois. Un changement effectué entre-temps n'est pas annulé (#41)",
+        "it": "Le modifiche a una lampadina o a un gruppo virtuale in 50 ms vengono inviate insieme al gateway, ad esempio una lampadina accesa di un nuovo colore (#37)\nSe una lampadina non accende o spegne la luminosità (ad esempio una lampadina di un gruppo virtuale), la modifica è 2 volte. Una modifica fatta da un altro non è annullata (#41)",
+        "es": "Los cambios de una bombilla o de un grupo virtual que llegan en 50 ms se envían juntos a la puerta de enlace, por ejemplo, una bombilla que se enciende con un color nuevo se enciende en ese color (#37)\nSi una bombilla no se enciende ni apaga ni brilla (por ejemplo, una bombilla de un grupo virtual), el cambio se envía de nuevo hasta 2 veces. Un cambio hecho por otra persona mientras tanto no se deshace (#41)",
+        "pl": "Zmiany żarówki lub grupy wirtualnej, które docierają w ciągu 50 ms, są wysyłane razem do bramy, np. żarówka, która jest włączona z nowym kolorem, pojawia się w tym kolorze (#37)\nJeśli żarówka nie ma włączania/wyłączenia lub jasności (np. pojedyncza żarówka grupy wirtualnej), zmiana jest wysyłana ponownie do 2 razy. Zmiana dokonana przez kogoś innego w międzyczasie nie jest cofnięta (#41)",
+        "uk": "Зміни лампочки або віртуальної групи, які надходять протягом 50 мс, надсилаються до шлюзу разом, наприклад, лампочка, яка вмикається новим кольором, вмикається в цьому кольорі (#37)\nЯкщо лампочка не застосовує включення/вимкнення або яскравість (наприклад, одна лампочка віртуальної групи), зміна надсилається знову до 2 разів. Зміни, внесені кимось іншим тим часом, не скасовуються (#41)",
+        "zh-cn": "在 50 毫秒内到达的灯泡或虚拟群组的更改会一起发送到网关，例如，以新颜色开启的灯泡会以该颜色亮起 (#37)\n如果灯泡未开启/关闭或亮度（例如虚拟组中的单个灯泡），则最多会再次发送更改 2 次。其他人在此期间所做的更改无法撤消 (#41)"
+      },
       "4.0.0": {
         "en": "The identity and the pre-shared key are stored encrypted now. Existing values are encrypted on the first start\nThe pre-shared key is not written to the debug log anymore\nThe warning about an unknown device type contains the device data now (#57)\nFixed: a connection timeout no longer deletes the stored credentials\nFixed: the transition duration of a single lightbulb was ignored (#538)\nThe settings page is now JsonConfig. The virtual groups are managed in the device manager (tab \"Virtual groups\")\nThe adapter was refactored: ESLint 9 with `@iobroker/eslint-config`, TypeScript 6, no gulp, tests with `node:assert`\nRemoved the own process handlers for unhandled errors and `process.exit()` (compact mode)\nUpdated all dependencies, `alcalzone-shared` was replaced by native code\nAdapter requires js-controller >= 7.2.5 now\nAdapter requires admin >= 8.3.5 now\nAdapter requires Node.js >= 22.19.0 now\nAdapter requires node.js >= 22 now.\nAdapter has been migrated to iobroker-community-adapters organisation",
         "de": "Die Identität und der Pre-Shared Key sind jetzt verschlüsselt. Bestehende Werte sind beim ersten Start verschlüsselt\nDer Pre-Shared Key steht nicht mehr im Debug-Log\nDie Warnung vor unbekanntem Gerätetyp enthält jetzt Daten (#57)\nBehoben: Ein Timeout löscht keine Anmeldedaten mehr\nBehoben: Die Übergangsdauer einer Glühbirne wurde ignoriert (#538)\nDie Seite ist jetzt JSONConfig. Die virtuellen Gruppen werden im Gerätemanager verwaltet (Tab)\nDer Adapter wurde überarbeitet: ESLint 9 mit @iobroker /eslint-config, TypeScript 6, kein Zug, testet mit `node:assert`\nEigene Prozeßhandler für unbehandelte Fehler entfernt und `process.exit () `(Kompaktmodus)\nAlle Abhängigkeiten aktualisiert, `alcalzone-shared` wurde durch nativen Code ersetzt\nAdapter benötigt jetzt JS-Controller >= 7.2.5\nAdapter benötigt jetzt Admin >= 8.3.5\nAdapter benötigt jetzt Node.js >= 22.19.0\nAdapter benötigt jetzt node.js >= 22.\nDer Adapter wurde zur Organisation Iobroker-Community-Adapters migriert",
@@ -75,18 +88,6 @@
         "es": "Mejorar la compatibilidad con navegadores más antiguos\nActualizar dependencias",
         "pl": "Popraw obsługę starszych przeglądarek\nAktualizuj zależności",
         "zh-cn": "改进对旧浏览器的支持\n更新依赖"
-      },
-      "3.0.1": {
-        "en": "Workaround for a bug in IKEA gateway firmware `v1.15.x`",
-        "de": "Problemumgehung für einen Fehler in der IKEA Gateway-Firmware `v1.15.x`",
-        "ru": "Обход ошибки в прошивке шлюза IKEA `v1.15.x`",
-        "pt": "Solução alternativa para um bug no firmware do gateway IKEA `v1.15.x`",
-        "nl": "Tijdelijke oplossing voor een bug in IKEA gateway-firmware `v1.15.x`",
-        "fr": "Solution de contournement pour un bogue dans le firmware de la passerelle IKEA `v1.15.x`",
-        "it": "Soluzione alternativa per un bug nel firmware del gateway IKEA `v1.15.x`",
-        "es": "Solución alternativa para un error en el firmware de la puerta de enlace IKEA `v1.15.x`",
-        "pl": "Obejście błędu w oprogramowaniu bramy IKEA `v1.15.x`",
-        "zh-cn": "解决宜家网关固件“v1.15.x”中的错误"
       }
     },
     "titleLang": {
