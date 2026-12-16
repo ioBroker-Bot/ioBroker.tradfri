@@ -1,0 +1,16 @@
+{
+    "Settings": "Paramètres",
+    "Virtual groups": "Groupes virtuels",
+    "Gateway": "Passerelle",
+    "Values": "Valeurs",
+    "Gateway IP/hostname": "IP/nom d'hôte de la passerelle",
+    "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway": "Le nom d'hôte est « gw- » suivi de l'adresse MAC ou du numéro de série de la passerelle, sans caractères spéciaux, par exemple gw-a0b1c2d3e4f5. Il se trouve sous la passerelle",
+    "Discover automatically": "Découvrir automatiquement",
+    "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address": "L'adaptateur essaie de détecter automatiquement la passerelle dans votre réseau au lieu d'utiliser le nom d'hôte ou l'adresse IP fixe",
+    "Security code": "Code de sécurité",
+    "The security code can be found on the bottom of the gateway": "Le code de sécurité se trouve sous la passerelle",
+    "Preserve transition time": "Conserver la durée de transition",
+    "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.": "Par défaut, la passerelle remplace la durée de transition par la valeur par défaut de 0,5 s. Cette option l'empêche.",
+    "Decimal places": "Décimales",
+    "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.": "Le protocole Trådfri utilise des pas étranges pour les nombres, ce qui donne souvent d'autres valeurs que celles souhaitées. L'arrondi peut faciliter le traitement ultérieur par des scripts."
+}

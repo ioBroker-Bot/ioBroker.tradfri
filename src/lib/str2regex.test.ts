@@ -1,14 +1,14 @@
-import { expect } from "chai";
-import { str2regex } from "./str2regex";
+import assert from 'node:assert';
+import { str2regex } from './str2regex';
 
-describe("lib/str2regex => ", () => {
-	it("should replace wildcards", () => {
-		expect(str2regex("*").toString()).to.equal("/.*/");
-	});
-	it("should replace dots", () => {
-		expect(str2regex(".").toString()).to.equal("/\\./");
-	});
-	it("should replace combined patterns", () => {
-		expect(str2regex("*.*").toString()).to.equal("/.*\\..*/");
-	});
+describe('lib/str2regex => ', () => {
+    it('should replace wildcards', () => {
+        assert.strictEqual(str2regex('*').toString(), '/.*/');
+    });
+    it('should replace dots', () => {
+        assert.strictEqual(str2regex('.').toString(), '/\\./');
+    });
+    it('should replace combined patterns', () => {
+        assert.strictEqual(str2regex('*.*').toString(), '/.*\\..*/');
+    });
 });

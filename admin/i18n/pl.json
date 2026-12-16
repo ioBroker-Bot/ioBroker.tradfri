@@ -1,0 +1,16 @@
+{
+    "Settings": "Ustawienia",
+    "Virtual groups": "Grupy wirtualne",
+    "Gateway": "Bramka",
+    "Values": "Wartości",
+    "Gateway IP/hostname": "IP/nazwa hosta bramki",
+    "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway": "Nazwa hosta to \"gw-\", po którym następuje adres MAC lub numer seryjny bramki, bez znaków specjalnych, np. gw-a0b1c2d3e4f5. Można ją znaleźć na spodzie bramki",
+    "Discover automatically": "Wykryj automatycznie",
+    "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address": "Zamiast stałej nazwy hosta lub adresu IP adapter próbuje automatycznie wykryć bramkę w sieci",
+    "Security code": "Kod zabezpieczający",
+    "The security code can be found on the bottom of the gateway": "Kod zabezpieczający znajduje się na spodzie bramki",
+    "Preserve transition time": "Zachowaj czas przejścia",
+    "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.": "Domyślnie bramka nadpisuje czas przejścia wartością domyślną 0,5 s. Ta opcja temu zapobiega.",
+    "Decimal places": "Miejsca po przecinku",
+    "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.": "Protokół Trådfri ma nietypowe kroki dla liczb, przez co często ustawiane są inne wartości niż oczekiwane. Zaokrąglanie może ułatwić dalsze przetwarzanie w skryptach."
+}

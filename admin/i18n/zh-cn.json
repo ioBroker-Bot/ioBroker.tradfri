@@ -1,0 +1,16 @@
+{
+    "Settings": "设置",
+    "Virtual groups": "虚拟组",
+    "Gateway": "网关",
+    "Values": "数值",
+    "Gateway IP/hostname": "网关 IP/主机名",
+    "The host name is \"gw-\" followed by the MAC address or serial number of the gateway, without any special chars, e.g. gw-a0b1c2d3e4f5. It can be found on the bottom of the gateway": "主机名为 \"gw-\" 加上网关的 MAC 地址或序列号（不含特殊字符），例如 gw-a0b1c2d3e4f5。可在网关底部找到",
+    "Discover automatically": "自动发现",
+    "The adapter tries to detect the gateway in your network automatically instead of using the fixed hostname or IP address": "适配器会尝试在网络中自动发现网关，而不是使用固定的主机名或 IP 地址",
+    "Security code": "安全码",
+    "The security code can be found on the bottom of the gateway": "安全码位于网关底部",
+    "Preserve transition time": "保留过渡时间",
+    "By default the gateway overrides the transition duration with the default value of 0.5 s. This option prevents it.": "默认情况下，网关会用默认值 0.5 秒覆盖过渡时间。此选项可防止这种情况。",
+    "Decimal places": "小数位数",
+    "The Trådfri protocol has some strange increments for numbers, which often results in other values than desired. Rounding can improve subsequent processing by scripts.": "Trådfri 协议的数值步长比较特殊，常常导致得到的值与期望不同。四舍五入可以改善脚本的后续处理。"
+}
