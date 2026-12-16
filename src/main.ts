@@ -787,7 +787,7 @@ export class TradfriAdapter extends utils.Adapter {
             switch (accessoryOrGroup.type) {
                 case AccessoryTypes.lightbulb:
                     stateId = `${calcObjId(accessoryOrGroup)}.lightbulb.transitionDuration`;
-                // falls through
+                    break;
                 default:
                     return 0; // other accessories have no transition duration
             }
