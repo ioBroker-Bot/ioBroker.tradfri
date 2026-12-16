@@ -36,7 +36,9 @@ import {
     getRootId,
     updatePossibleScenes,
 } from './lib/iobroker-objects';
-import { roundTo } from './lib/math';
+import type { ChangeBatch, LightChanges } from './lib/light-changes';
+import { ChangeCollector, COLLECT_DELAY_MS, splitLightChanges } from './lib/light-changes';
+import { clamp, roundTo } from './lib/math';
 import { VirtualGroup } from './lib/virtual-group';
 import {
     applyCustomObjectSubscriptions,
@@ -59,6 +61,8 @@ export class TradfriAdapter extends utils.Adapter {
     private connectionAlive = false;
     /** The virtual groups in the device manager of the admin */
     public readonly deviceManagement: TradfriDeviceManagement;
+    /** Collects the changes of lightbulbs and virtual groups for a short time, see `light-changes.ts` */
+    private readonly lightChanges: ChangeCollector<LightChanges>;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'tradfri' });
@@ -73,6 +77,12 @@ export class TradfriAdapter extends utils.Adapter {
         this.on('unload', callback => this.onUnload(callback));
 
         this.deviceManagement = new TradfriDeviceManagement(this);
+        this.lightChanges = new ChangeCollector<LightChanges>(
+            COLLECT_DELAY_MS,
+            (callback, ms) => this.setTimeout(callback, ms),
+            (key, batch) => this.sendLightChanges(key, batch),
+            (key, e) => _.log(`Cannot operate ${key}: ${e.message}`, 'error'),
+        );
     }
 
     private async onReady(): Promise<void> {
@@ -428,6 +438,97 @@ export class TradfriAdapter extends utils.Adapter {
         };
     }
 
+    /**
+     * Translates the change of a light state into the changes to send.
+     * Returns `null` if the value cannot be applied and `undefined` if the state is not collected.
+     *
+     * @param id The ID of the changed state
+     * @param state The changed state. A color is normalized in place, so that the acknowledged value is normalized, too
+     * @param val The new value, already rounded and clamped
+     * @param spectrum The spectrum of the lightbulb, or "virtual" for a virtual group
+     */
+    private async getLightChanges(
+        id: string,
+        state: ioBroker.State,
+        val: ioBroker.StateValue | undefined,
+        spectrum: Light['spectrum'] | 'virtual',
+    ): Promise<LightChanges | null | undefined> {
+        if (id.endsWith('.state')) {
+            return { onOff: val as boolean };
+        }
+        if (id.endsWith('.brightness')) {
+            return { dimmer: clamp(val as number, 0, 100) };
+        }
+        if (id.endsWith('.color')) {
+            // some white spectrum bulbs still have a "color" state, which is the color temperature
+            if (spectrum === 'white') {
+                return { colorTemperature: val as number };
+            }
+            if (spectrum === 'rgb' || spectrum === 'virtual') {
+                const color = normalizeHexColor(val as string);
+                if (color == null) {
+                    return null;
+                }
+                state.val = color;
+                return { color };
+            }
+            return null;
+        }
+        if (id.endsWith('.colorTemperature')) {
+            if (spectrum !== 'white' && spectrum !== 'virtual') {
+                throw new Error('setColorTemperature is only available for white spectrum lightbulbs');
+            }
+            return { colorTemperature: clamp(val as number, 0, 100) };
+        }
+        if (/\.(hue|saturation)$/.test(id)) {
+            // hue and saturation have to be set together
+            return (await this.getHueAndSaturation(id)) ?? null;
+        }
+        return undefined;
+    }
+
+    /**
+     * Sends the collected changes of a lightbulb (`L-<id>`) or a virtual group (`VG-<id>`)
+     *
+     * @param key The object name of the lightbulb or the virtual group
+     * @param batch The collected changes
+     */
+    private async sendLightChanges(key: string, batch: ChangeBatch<LightChanges>): Promise<void> {
+        const instanceId = parseInt(key.slice(key.indexOf('-') + 1), 10);
+        if (key.startsWith('VG-')) {
+            const vGroup = $.virtualGroups[instanceId];
+            if (!vGroup) {
+                return;
+            }
+            const transitionTime = await this.getTransitionDuration(vGroup);
+            for (const operation of splitLightChanges(batch.changes, transitionTime)) {
+                await operateVirtualGroup(vGroup, operation);
+            }
+            // the states of virtual groups were acknowledged right away
+            return;
+        }
+
+        const accessory = $.devices[instanceId];
+        if (!accessory) {
+            _.log(`The device with ID ${instanceId} was not found!`, 'warn');
+            return;
+        }
+        const transitionTime = await this.getTransitionDuration(accessory);
+        let sent = false;
+        for (const operation of splitLightChanges(batch.changes, transitionTime)) {
+            if (await $.tradfri.operateLight(accessory, operation)) {
+                sent = true;
+            }
+        }
+        // If a request was sent, the gateway reports the new values and the states are acknowledged then.
+        // Otherwise nothing changed: acknowledge them now.
+        if (!sent) {
+            for (const [stateId, state] of batch.states) {
+                await this.setStateAsync(stateId, state, true);
+            }
+        }
+    }
+
     private async onGroupStateChange(
         id: string,
         state: ioBroker.State,
@@ -511,44 +612,23 @@ export class TradfriAdapter extends utils.Adapter {
         }
         const vGroup = $.virtualGroups[rootObj.native.instanceId];
 
+        // the light changes are collected for a short time and sent together (#37).
+        // The state is acknowledged right away, without waiting for the devices.
+        const changes = await this.getLightChanges(id, state, val, 'virtual');
+        if (changes !== undefined) {
+            if (changes) {
+                this.lightChanges.add(calcGroupName(vGroup), changes, id, state);
+                await this.setStateAsync(id, state, true);
+            }
+            return;
+        }
+
         let operation: AnyOperation | undefined;
         let wasAcked = false;
 
-        if (id.endsWith('.state')) {
-            operation = {
-                onOff: val as boolean,
-            };
-        } else if (id.endsWith('.brightness')) {
-            operation = {
-                dimmer: val as number,
-                transitionTime: await this.getTransitionDuration(vGroup),
-            };
-        } else if (id.endsWith('.position')) {
+        if (id.endsWith('.position')) {
             operation = {
                 position: val as number,
-            };
-        } else if (id.endsWith('.color')) {
-            const color = normalizeHexColor(val as string);
-            if (color != null) {
-                state.val = color;
-                operation = {
-                    color,
-                    transitionTime: await this.getTransitionDuration(vGroup),
-                };
-            }
-        } else if (id.endsWith('.colorTemperature')) {
-            operation = {
-                colorTemperature: val as number,
-                transitionTime: await this.getTransitionDuration(vGroup),
-            };
-        } else if (/\.(hue|saturation)$/.test(id)) {
-            const hueAndSaturation = await this.getHueAndSaturation(id);
-            if (hueAndSaturation == undefined) {
-                return;
-            }
-            operation = {
-                ...hueAndSaturation,
-                transitionTime: await this.getTransitionDuration(vGroup),
             };
         } else if (id.endsWith('.transitionDuration')) {
             // No operation here, since this is part of another one
@@ -625,55 +705,32 @@ export class TradfriAdapter extends utils.Adapter {
             return;
         }
 
+        // the light changes are collected for a short time and sent together (#37)
+        if (light != undefined) {
+            const changes = await this.getLightChanges(id, state, val, light.spectrum);
+            if (changes !== undefined) {
+                if (changes) {
+                    this.lightChanges.add(calcObjName(accessory), changes, id, state);
+                }
+                return;
+            }
+        }
+
         // if the change was acknowledged, update the state later
         let wasAcked = false;
 
-        // operate the lights depending on the set state
+        // operate the devices depending on the set state
         // if no request was sent, we can ack the state immediately
         if (id.endsWith('.state')) {
             wasAcked = !(await specificAccessory.toggle(val as boolean));
         } else if (id.endsWith('.brightness')) {
-            if (light != undefined) {
-                wasAcked = !(await light.setBrightness(val as number, await this.getTransitionDuration(accessory)));
-            } else if (plug != undefined) {
+            if (plug != undefined) {
                 wasAcked = !(await plug.setBrightness(val as number));
             }
         } else if (id.endsWith('.position')) {
             if (blind != undefined) {
                 wasAcked = !(await blind.setPosition(val as number));
             }
-        } else if (id.endsWith('.color')) {
-            // we need to differentiate here, because some ppl
-            // might already have "color" states for white spectrum bulbs
-            // in the future, we create different states for white and RGB bulbs
-            if (light?.spectrum === 'rgb') {
-                const color = normalizeHexColor(val as string);
-                if (color != null) {
-                    state.val = color;
-                    wasAcked = !(await light.setColor(color, await this.getTransitionDuration(accessory)));
-                }
-            } else if (light?.spectrum === 'white') {
-                wasAcked = !(await light.setColorTemperature(
-                    val as number,
-                    await this.getTransitionDuration(accessory),
-                ));
-            }
-        } else if (id.endsWith('.colorTemperature')) {
-            if (light != undefined) {
-                wasAcked = !(await light.setColorTemperature(
-                    val as number,
-                    await this.getTransitionDuration(accessory),
-                ));
-            }
-        } else if (/\.(hue|saturation)$/.test(id)) {
-            const hueAndSaturation = await this.getHueAndSaturation(id);
-            if (hueAndSaturation == undefined) {
-                return;
-            }
-            wasAcked = !(await $.tradfri.operateLight(accessory, {
-                ...hueAndSaturation,
-                transitionTime: await this.getTransitionDuration(accessory),
-            }));
         } else if (id.endsWith('.transitionDuration')) {
             // this is part of another operation, just ack the state
             wasAcked = true;
