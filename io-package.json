@@ -39,6 +39,7 @@
         "it": "Correzione: supporto per Node.js 18",
         "es": "Arreglo: soporte para Node.js 18",
         "pl": "Poprawka: wsparcie dla Node.js 18",
+        "uk": "Виправлено: підтримка Node.js 18",
         "zh-cn": "修复：对 Node.js 18 的支持"
       },
       "3.1.2": {
@@ -51,6 +52,7 @@
         "it": "Risolto un errore di battitura che impediva all'adattatore di controllare i purificatori d'aria",
         "es": "Se corrigió un error tipográfico que impedía que el adaptador controlara los purificadores de aire.",
         "pl": "Naprawiono literówkę uniemożliwiającą adapterowi sterowanie oczyszczaczami powietrza",
+        "uk": "Виправлено одрук, через який адаптер не міг керувати очищувачами повітря",
         "zh-cn": "修复了阻止适配器控制空气净化器的错字"
       },
       "3.1.1": {
@@ -63,6 +65,7 @@
         "it": "Correzione: crea effettivamente stati per il purificatore d'aria STARKVIND",
         "es": "Solución: crear estados para el purificador de aire STARKVIND",
         "pl": "Poprawka: faktycznie utwórz stany dla oczyszczacza powietrza STARKVIND",
+        "uk": "Виправлено: стани для очищувача повітря STARKVIND тепер справді створюються",
         "zh-cn": "修复：实际为 STARKVIND 空气净化器创建状态"
       },
       "3.1.0": {
@@ -75,6 +78,7 @@
         "it": "Aggiungi il supporto per il purificatore d'aria STARKVIND",
         "es": "Agregue soporte para el purificador de aire STARKVIND",
         "pl": "Dodaj obsługę oczyszczacza powietrza STARKVIND",
+        "uk": "Додано підтримку очищувача повітря STARKVIND",
         "zh-cn": "添加对 STARKVIND 空气净化器的支持"
       },
       "3.0.2": {
@@ -87,6 +91,7 @@
         "it": "Migliora il supporto per i browser meno recenti\nAggiorna dipendenze",
         "es": "Mejorar la compatibilidad con navegadores más antiguos\nActualizar dependencias",
         "pl": "Popraw obsługę starszych przeglądarek\nAktualizuj zależności",
+        "uk": "Покращено підтримку старих браузерів\nОновлено залежності",
         "zh-cn": "改进对旧浏览器的支持\n更新依赖"
       }
     },

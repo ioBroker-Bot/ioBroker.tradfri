@@ -74,6 +74,9 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
+### **WORK IN PROGRESS**
+- (bluefox) Fixed the issues reported by the repository checker
+
 ### 4.1.0 (2026-12-16)
 - (bluefox) Changes of a lightbulb or a virtual group that arrive within 50 ms are sent to the gateway together, e.g. a lightbulb that is turned on with a new color comes on in that color (#37)
 - (bluefox) If a lightbulb does not apply on/off or the brightness (e.g. a single lightbulb of a virtual group), the change is sent again up to 2 times. A change made by somebody else in the meantime is not undone (#41)
