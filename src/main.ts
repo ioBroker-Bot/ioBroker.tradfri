@@ -21,6 +21,7 @@ import {
 } from 'node-tradfri-client';
 
 import { normalizeHexColor } from './lib/colors';
+import { detectPlainTextCredentials } from './lib/credentials';
 import { TradfriDeviceManagement } from './lib/deviceManagement';
 import { ensureInstanceObjects, fixAdapterObjects } from './lib/fix-objects';
 import { Global as _ } from './lib/global';
@@ -78,6 +79,8 @@ export class TradfriAdapter extends utils.Adapter {
         // Fix our adapter objects to repair incompatibilities between versions
         await ensureInstanceObjects();
         await fixAdapterObjects();
+        // must run before any other updateConfig(), which would encrypt the garbage
+        await this.migratePlainTextCredentials();
 
         // we're not connected yet!
         await this.setStateAsync('info.connection', false, true);
@@ -133,7 +136,9 @@ export class TradfriAdapter extends utils.Adapter {
         subscribeStates(/B-\d+\.blind\./, syncGroupsWithState);
 
         $.tradfri = new TradfriClient(hostname, {
-            customLogger: _.log,
+            // node-tradfri-client logs the psk in plain text when it connects
+            customLogger: (message: string, level?: ioBroker.LogLevel): void =>
+                _.log(message.replace(/psk = \S+/, 'psk = ***'), level),
             watchConnection: true,
         });
 
@@ -258,6 +263,31 @@ export class TradfriAdapter extends utils.Adapter {
             .on('error', error => this.onTradfriError(error));
 
         void this.observeAll();
+    }
+
+    /**
+     * Versions up to 3.1.x stored identity and psk in plain text, which js-controller now runs through the
+     * legacy XOR decryption. Use the stored values instead and store them encrypted, see `credentials.ts`.
+     */
+    private async migratePlainTextCredentials(): Promise<void> {
+        try {
+            const obj = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
+            const credentials = detectPlainTextCredentials(obj?.native, {
+                identity: this.config.identity,
+                psk: this.config.psk,
+            });
+            if (!credentials) {
+                return;
+            }
+            this.config.identity = credentials.identity;
+            this.config.psk = credentials.psk;
+
+            this.log.info('The gateway credentials were stored unencrypted and will now be stored encrypted');
+            // encrypts the values of `encryptedNative` and restarts the adapter
+            await this.updateConfig({ ...credentials });
+        } catch (e) {
+            this.log.warn(`Could not check the stored credentials: ${(e as Error).message}`);
+        }
     }
 
     private onObjectChange(id: string, obj: ioBroker.Object | null | undefined): void {

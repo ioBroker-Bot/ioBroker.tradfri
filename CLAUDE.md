@@ -62,8 +62,10 @@ The IDs are the instance IDs of the gateway and are used by user scripts and vis
 
 ### Connection and credentials
 
-- `onReady()` discovers the gateway (`discoverGateway`) or uses `host`, then authenticates. With a security code and no `identity`/`psk`, it calls `authenticate()`, stores the generated `identity` and `psk` with the built-in `this.updateConfig()` (merges `native`, restarts the adapter) and clears `securityCode`. The security code is never stored.
-- `identity`/`psk` are in `protectedNative` (not `encryptedNative` — switching would break every existing instance). They are not in `jsonConfig.json`; json-config only writes changed attributes, so saving the dialog keeps them.
+- `onReady()` discovers the gateway (`discoverGateway`) or uses `host`, then authenticates. With a security code and no `identity`/`psk`, it calls `authenticate()`, stores the generated `identity` and `psk` with the built-in `this.updateConfig()` (merges `native`, restarts the adapter). `securityCode` is kept on purpose (since 2020, commit 0b183fd): when `connect()` fails with `AuthenticationFailed`, the adapter deletes `identity`/`psk` and restarts, and authenticates again with the stored code.
+- `identity`/`psk` are in `protectedNative` and `encryptedNative`: js-controller decrypts them into `this.config` on start and encrypts them in `updateConfig()`, the admin decrypts and re-encrypts them on save. They are not in `jsonConfig.json`; json-config only writes changed attributes, so saving the dialog keeps them.
+- Up to 3.1.x they were stored in plain text, and js-controller runs such values through the legacy XOR decryption, which yields garbage. `migratePlainTextCredentials()` (first thing in `onReady()`, before any other `updateConfig()`, which would encrypt the garbage) recognizes them with `detectPlainTextCredentials()` (`src/lib/credentials.ts`) and stores them encrypted; this restarts the adapter. If a user saves the dialog of an instance that has not started since the upgrade, the admin encrypts the garbage; the connection then fails with `AuthenticationFailed` and the adapter authenticates again with the stored security code. `test/integrationAdapter.js` checks the migration end to end.
+- `node-tradfri-client` logs the psk when it connects; the `customLogger` masks it.
 - `watchConnection: true` makes `node-tradfri-client` reconnect forever; `info.connection` follows `connection alive`/`connection lost`.
 
 ### State changes

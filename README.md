@@ -17,7 +17,7 @@
 1. Add an adapter instance.
 1. Configure the instance by entering the IP/hostname of your gateway (or let the adapter discover it) and the security code that can be found on the label at the bottom of the gateway.
 
-On the first start, the adapter uses the security code to create its own credentials (identity and pre-shared key) and stores them in the instance settings. Afterwards the adapter restarts and connects with these credentials.
+On the first start, the adapter uses the security code to create its own credentials (identity and pre-shared key) and stores them encrypted in the instance settings. Afterwards the adapter restarts and connects with these credentials. The security code stays in the settings: if the gateway no longer accepts the credentials, the adapter creates new ones with it.
 
 ## Virtual groups
 Virtual groups combine lights, plugs, blinds and air purifiers that are not in the same group on the gateway. Every virtual group gets the channel `tradfri.X.VG-<ID>` with the same states as a real group. Writing a state there operates all devices of the group.
@@ -76,6 +76,8 @@ This adapter would not have been possible without the great work of @AlCalzone (
 -->
 
 ### **WORK IN PROGRESS**
+- (bluefox) The identity and the pre-shared key are stored encrypted now. Existing values are encrypted on the first start
+- (bluefox) The pre-shared key is not written to the debug log anymore
 - (bluefox) The warning about an unknown device type contains the device data now (#57)
 - (bluefox) Fixed: a connection timeout no longer deletes the stored credentials
 - (bluefox) Fixed: the transition duration of a single lightbulb was ignored (#538)

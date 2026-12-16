@@ -171,6 +171,10 @@
     "identity",
     "psk"
   ],
+  "encryptedNative": [
+    "identity",
+    "psk"
+  ],
   "objects": [],
   "instanceObjects": [
     {
