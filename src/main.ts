@@ -37,6 +37,16 @@ import {
     updatePossibleScenes,
 } from './lib/iobroker-objects';
 import type { ChangeBatch, LightChanges } from './lib/light-changes';
+import type { CheckedLightValues, Confirmation } from './lib/light-confirmation';
+import {
+    CONFIRM_TIMEOUT_MS,
+    ConfirmationTracker,
+    getCheckedValues,
+    getExpectedValues,
+    getRetryOperation,
+    matchesExpected,
+    MAX_RETRIES,
+} from './lib/light-confirmation';
 import { ChangeCollector, COLLECT_DELAY_MS, splitLightChanges } from './lib/light-changes';
 import { clamp, roundTo } from './lib/math';
 import { VirtualGroup } from './lib/virtual-group';
@@ -63,6 +73,10 @@ export class TradfriAdapter extends utils.Adapter {
     public readonly deviceManagement: TradfriDeviceManagement;
     /** Collects the changes of lightbulbs and virtual groups for a short time, see `light-changes.ts` */
     private readonly lightChanges: ChangeCollector<LightChanges>;
+    /** Waits for the reports that confirm the changes of lightbulbs, see `light-confirmation.ts` */
+    private readonly confirmations: ConfirmationTracker<Accessory>;
+    /** Counts the on/off and brightness commands per lightbulb, so that a retry does not undo a newer command */
+    private readonly lightGenerations = new Map<number, number>();
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'tradfri' });
@@ -82,6 +96,10 @@ export class TradfriAdapter extends utils.Adapter {
             (callback, ms) => this.setTimeout(callback, ms),
             (key, batch) => this.sendLightChanges(key, batch),
             (key, e) => _.log(`Cannot operate ${key}: ${e.message}`, 'error'),
+        );
+        this.confirmations = new ConfirmationTracker<Accessory>(
+            (callback, ms) => this.setTimeout(callback, ms),
+            timer => this.clearTimeout(timer as ioBroker.Timeout | undefined),
         );
     }
 
@@ -501,9 +519,19 @@ export class TradfriAdapter extends utils.Adapter {
                 return;
             }
             const transitionTime = await this.getTransitionDuration(vGroup);
-            for (const operation of splitLightChanges(batch.changes, transitionTime)) {
-                await operateVirtualGroup(vGroup, operation);
+            const checks = (vGroup.deviceIDs ?? [])
+                .map(id => $.devices[id])
+                .filter(device => device?.type === AccessoryTypes.lightbulb)
+                .map(device => this.prepareConfirmation(device, batch.changes, transitionTime));
+            try {
+                for (const operation of splitLightChanges(batch.changes, transitionTime)) {
+                    await operateVirtualGroup(vGroup, operation);
+                }
+            } catch (e) {
+                checks.forEach(check => check?.cancel());
+                throw e;
             }
+            checks.forEach(check => check?.start());
             // the states of virtual groups were acknowledged right away
             return;
         }
@@ -514,17 +542,126 @@ export class TradfriAdapter extends utils.Adapter {
             return;
         }
         const transitionTime = await this.getTransitionDuration(accessory);
+        const check = this.prepareConfirmation(accessory, batch.changes, transitionTime);
         let sent = false;
-        for (const operation of splitLightChanges(batch.changes, transitionTime)) {
-            if (await $.tradfri.operateLight(accessory, operation)) {
-                sent = true;
+        try {
+            for (const operation of splitLightChanges(batch.changes, transitionTime)) {
+                if (await $.tradfri.operateLight(accessory, operation)) {
+                    sent = true;
+                }
             }
+        } catch (e) {
+            check?.cancel();
+            throw e;
         }
         // If a request was sent, the gateway reports the new values and the states are acknowledged then.
         // Otherwise nothing changed: acknowledge them now.
         if (!sent) {
+            check?.cancel();
             for (const [stateId, state] of batch.states) {
                 await this.setStateAsync(stateId, state, true);
+            }
+            return;
+        }
+        check?.start();
+    }
+
+    /**
+     * Starts waiting for the report that confirms the changes of a lightbulb (#41). Call it before sending them.
+     * Returns undefined if nothing can be checked. Otherwise call `start()` after sending, which checks the
+     * confirmation in the background and sends the changes again if necessary, or `cancel()` if nothing was sent.
+     *
+     * @param accessory The lightbulb
+     * @param changes The changes that are sent
+     * @param transitionTime The transition time in seconds
+     */
+    private prepareConfirmation(
+        accessory: Accessory,
+        changes: LightChanges,
+        transitionTime: number,
+    ): { start: () => void; cancel: () => void } | undefined {
+        const instanceId = accessory.instanceId;
+        if (changes.onOff === undefined && changes.dimmer === undefined) {
+            return undefined;
+        }
+        // a newer command for on/off or the brightness stops the retries of older ones
+        const generation = (this.lightGenerations.get(instanceId) ?? 0) + 1;
+        this.lightGenerations.set(instanceId, generation);
+        // a lightbulb that is not reachable cannot react
+        if (!accessory.alive) {
+            return undefined;
+        }
+        const before = getCheckedValues(accessory);
+        const expected = getExpectedValues(changes, before);
+        if (!expected) {
+            return undefined;
+        }
+        const timeout = CONFIRM_TIMEOUT_MS + transitionTime * 1000;
+        const confirmation = this.waitForLight(instanceId, expected, timeout);
+        return {
+            start: () =>
+                void this.confirmLight(instanceId, confirmation, expected, before, transitionTime, generation).catch(
+                    (e: Error) => _.log(`Cannot check the lightbulb ${instanceId}: ${e.message}`, 'error'),
+                ),
+            cancel: () => confirmation.cancel(),
+        };
+    }
+
+    private waitForLight(instanceId: number, expected: CheckedLightValues, timeout: number): Confirmation {
+        return this.confirmations.wait(
+            instanceId,
+            device => matchesExpected(getCheckedValues(device), expected),
+            timeout,
+        );
+    }
+
+    /**
+     * Waits for the confirmation and sends the missed changes again, at most `MAX_RETRIES` times
+     *
+     * @param instanceId The instance ID of the lightbulb
+     * @param confirmation Waits for the first confirmation
+     * @param expected The values the lightbulb should report
+     * @param before The values the lightbulb had before
+     * @param transitionTime The transition time in seconds
+     * @param generation The generation of the command, see `lightGenerations`
+     */
+    private async confirmLight(
+        instanceId: number,
+        confirmation: Confirmation,
+        expected: CheckedLightValues,
+        before: CheckedLightValues,
+        transitionTime: number,
+        generation: number,
+    ): Promise<void> {
+        const timeout = CONFIRM_TIMEOUT_MS + transitionTime * 1000;
+        for (let retry = 1; ; retry++) {
+            if (await confirmation.promise) {
+                return;
+            }
+            if (this.lightGenerations.get(instanceId) !== generation) {
+                return;
+            }
+            const accessory = $.devices[instanceId];
+            if (!accessory?.alive) {
+                return;
+            }
+            const operation = getRetryOperation(getCheckedValues(accessory), expected, before, transitionTime);
+            if (!operation) {
+                return;
+            }
+            const name = calcObjName(accessory);
+            if (retry > MAX_RETRIES) {
+                _.log(
+                    `The lightbulb ${name} did not apply ${JSON.stringify(operation)} after ${MAX_RETRIES} retries`,
+                    'warn',
+                );
+                return;
+            }
+            _.log(`The lightbulb ${name} did not react, sending ${JSON.stringify(operation)} again`, 'info');
+            confirmation = this.waitForLight(instanceId, expected, timeout);
+            if (!(await $.tradfri.operateLight(accessory, operation))) {
+                confirmation.cancel();
+                return;
             }
         }
     }
@@ -794,6 +931,8 @@ export class TradfriAdapter extends utils.Adapter {
     private onDeviceUpdated(device: Accessory): void {
         // remember it
         $.devices[device.instanceId] = device;
+        // confirm the changes that wait for this report
+        this.confirmations.update(device.instanceId, device);
         // create ioBroker device
         void extendDevice(device);
     }
