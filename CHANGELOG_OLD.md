@@ -1,4 +1,8 @@
 # Older changes
+## 3.0.2 (2021-12-03)
+* Improve support for older browsers
+* Update dependencies
+
 ## 3.0.1 (2021-06-30)
 * Workaround for a bug in IKEA gateway firmware `v1.15.x`
 

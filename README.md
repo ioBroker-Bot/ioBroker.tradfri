@@ -74,8 +74,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
-
-### **WORK IN PROGRESS**
+### 4.0.0 (2026-12-16)
 - (bluefox) The identity and the pre-shared key are stored encrypted now. Existing values are encrypted on the first start
 - (bluefox) The pre-shared key is not written to the debug log anymore
 - (bluefox) The warning about an unknown device type contains the device data now (#57)
@@ -102,10 +101,6 @@ This adapter would not have been possible without the great work of @AlCalzone (
 
 ### 3.1.0 (2021-12-19)
 * Add support for STARKVIND Air Purifier
-
-### 3.0.2 (2021-12-03)
-* Improve support for older browsers
-* Update dependencies
 
 [Older changes](CHANGELOG_OLD.md)
 
