@@ -105,4 +105,4 @@ Stored only as ioBroker objects (`VG-*` channels, `native.deviceIDs`); `loadVirt
 
 ## Release flow
 
-Changelog lives in `README.md` under the `### **WORK IN PROGRESS**` placeholder; `release-script` (config in `.releaseconfig.json`) moves it into `io-package.json` `common.news`. CI (`.github/workflows/test-and-release.yml`) type-checks and lints (`ioBroker/testing-action-check`), then runs the adapter tests and `npm run test:ts` on Node 22/24/26 × Linux/Windows. Pushing a `v*` tag (done by `npm run release-*`) publishes to npm via trusted publishing.
+Changelog lives in `README.md` under the `### **WORK IN PROGRESS**` placeholder; `release-script` (config in `.releaseconfig.json`) moves it into `io-package.json` `common.news`. CI (`.github/workflows/test-and-release.yml`) type-checks and lints (`ioBroker/testing-action-check`), then runs the adapter tests and `npm run test:ts` on Node 22/24/26 × Linux/Windows plus Node 24 on macOS. Pushing a `v*` tag (done by `npm run release-*`) publishes to npm via trusted publishing.
