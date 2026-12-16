@@ -76,6 +76,8 @@ The IDs are the instance IDs of the gateway and are used by user scripts and vis
 - `virtual group` → `onVirtualGroupStateChange()` — `operateVirtualGroup()` sends the operation to every member device; the state is acknowledged at once.
 - otherwise → `onAccessoryStateChange()` — operates the single device.
 
+Light changes (on/off, brightness, color, color temperature, hue/saturation) of lightbulbs and virtual groups are not sent at once: `getLightChanges()` translates them and the `ChangeCollector` (`src/lib/light-changes.ts`) collects them for `COLLECT_DELAY_MS` (50 ms) per lightbulb/virtual group. `sendLightChanges()` then sends what `splitLightChanges()` makes of them (#37): without a transition everything in one request; with a transition "on" plus one property (colors first), every other property on its own, because the gateway ignores some of several properties with a transition; "off" is never combined and sent last. Batches of one lightbulb are sent one after another. A lightbulb state is acknowledged by the gateway's update, or at once if no request was necessary; virtual group states are acknowledged at once. Plugs, blinds, air purifiers and real groups are operated immediately.
+
 Group states are aggregated from the members (`updateGroupStates()`): a group state is only set when all members have the same value, otherwise it is deleted. `syncGroupsWithState()` keeps the aggregation up to date when a member state changes.
 
 ### Virtual groups
