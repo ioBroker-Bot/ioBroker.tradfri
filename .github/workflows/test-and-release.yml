@@ -48,7 +48,7 @@ jobs:
         # macOS runners are scarce: test there with one Node.js version only
         exclude:
           - os: macos-latest
-            node-version: 22.x
+            node-version: 24.x
           - os: macos-latest
             node-version: 26.x
 

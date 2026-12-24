@@ -20,7 +20,7 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "@iobroker/dm-utils": "^3.3.0",
     "node-tradfri-client": "^3.2.0"
   },
@@ -31,11 +31,12 @@
     "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.6",
-    "@iobroker/types": "^8.0.0",
+    "@iobroker/types": "^8.0.2",
     "@tsconfig/node22": "^22.0.8",
     "@types/node": "^22.20.8",
     "tsx": "^4.23.16",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "@alcalzone/release-script-plugin-manual-review": "^5.2.0"
   },
   "homepage": "https://github.com/iobroker-community-adapters/ioBroker.tradfri",
   "keywords": [
@@ -61,7 +62,7 @@
     "test:integration": "mocha test/integrationAdapter --exit",
     "test": "npm run test:ts && npm run test:package",
     "translate": "translate-adapter -b admin/i18n/en.json",
-    "release": "release-script --noPush -y",
+    "release": "release-script -y",
     "release-patch": "release-script patch --yes",
     "release-minor": "release-script minor --yes",
     "release-major": "release-script major --yes",
